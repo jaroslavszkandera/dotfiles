@@ -4,7 +4,7 @@
 # Look in ~/.oh-my-zsh/themes/
 # Optionally, if you set this to "random", it'll load a random theme each
 # time that oh-my-zsh is loaded.
-ZSH_THEME=""
+ZSH_THEME="minimal"
 
 # Uncomment the following line to use case-sensitive completion.
 # CASE_SENSITIVE="true"
@@ -42,16 +42,17 @@ HIST_STAMPS="yyyy-mm-dd"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(archlinux command-not-found git golang cp colorize colored-man-pages)
+plugins=(command-not-found git golang cp colorize colored-man-pages)
 
 ZSH_CACHE_DIR="${XDG_CACHE_HOME}/zsh"
 [ ! -d "$ZSH_CACHE_DIR" ] && mkdir -p "$ZSH_CACHE_DIR"
-source /usr/share/oh-my-zsh/oh-my-zsh.sh
-#source ~/.oh-my-zsh/oh-my-zsh.sh
+#source /usr/share/oh-my-zsh/oh-my-zsh.sh
+source "$HOME/.oh-my-zsh/oh-my-zsh.sh"
 
 
 # User configuration
-source /usr/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+#source /usr/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 [ -f "${XDG_CONFIG_HOME}/zsh/.aliases" ]   && source "${XDG_CONFIG_HOME}/zsh/.aliases"
 [ -f "${XDG_CONFIG_HOME}/zsh/.functions" ] && source "${XDG_CONFIG_HOME}/zsh/.functions"
@@ -69,7 +70,7 @@ unset correct_all
 setopt correct
 
 # Environment
-eval "$(dircolors)"
+eval "$(gdircolors)"
 
 # Prompt
 eval "$(starship init zsh)"

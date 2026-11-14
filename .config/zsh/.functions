@@ -9,7 +9,7 @@ fzf_and_open () {
 	fi
 
 	cd "$SELECTED_FOLDER" || return
-	SELECTED="$(find "$SELECTED_FOLDER" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort | fzf)" || return
+	SELECTED="$(find "$SELECTED_FOLDER" -mindepth 1 -maxdepth 1 -exec basename {} \; | sort | fzf)" || return
 	FILE_TYPE="$(mimetype -ab "$SELECTED")"
 	if grep -q 'text/plain' <<<"$FILE_TYPE"; then
 		"$EDITOR" "$SELECTED"

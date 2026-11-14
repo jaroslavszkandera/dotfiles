@@ -3,7 +3,7 @@
 
 # Path and XDG
 echo "$PATH" | grep -qF "${HOME}/.local/scripts/" || \
-	export PATH="$(find "${HOME}/.local/scripts/" -maxdepth 1 -type d -printf '%p:')$PATH"
+	export PATH="$(find "${HOME}/.local/scripts/" -maxdepth 1 -type d | paste -sd ':' -):$PATH"
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_CACHE_HOME="${HOME}/.cache"
 export XDG_DATA_HOME="${HOME}/.local/share"
@@ -36,11 +36,7 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 export _JAVA_OPTIONS="-Djava.util.prefs.userRoot=${XDG_CONFIG_HOME}/java -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel -Dswing.crossplatformlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel"
 
 # Make
-export MAKEFLAGS="-j$(nproc)"
-
-# Qt5 theme
-#export QT_QPA_PLATFORMTHEME='Matchama-Dark-Azul'
-#export QT_STYLE_OVERRIDE='kvantum'
+export MAKEFLAGS="-j$(sysctl -n hw.ncpu)"
 
 # Ruby
 if command -v ruby &>/dev/null; then

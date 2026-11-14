@@ -136,9 +136,8 @@ cmd fzf-select &{{
 }}
 
 cmd fzf-find ${{
-	res="$(find . -maxdepth 1 \( -type d -printf "%p/\n" \) -o -print | \
-		tail +2 | cut -b3- | sort | fzf --height='100%')" || exit 0
-	lf -remote "send $id fzf-select \"$res\""
+    res="$(fd --max-depth 1 --strip-cwd-prefix | sort | fzf --height='100%')" || exit 0
+    lf -remote "send $id fzf-select \"$res\""
 }}
 
 cmd fzf-locate-std ${{
