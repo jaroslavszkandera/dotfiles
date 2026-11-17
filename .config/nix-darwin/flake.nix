@@ -5,25 +5,31 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    nix-index-database.url = "github:nix-community/nix-index-database";
+    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs @ {
     self,
     nix-darwin,
     nixpkgs,
+    nix-index-database,
   }: let
-    configuration = {pkgs, ...}: {
+    configuration = {
+      pkgs,
+      config,
+      ...
+    }: {
       system.primaryUser = "jarda";
-      # Allow unfree packages
-      nixpkgs.config.allowUnfree = true;
+      environment.variables.NH_FLAKE = "/Users/${config.system.primaryUser}/.config/nix-darwin";
+      nixpkgs.config.allowUnfree = true; # Allow unfree packages
 
-      # List packages installed in system profile. To search by name, run:
-      # $ nix-env -qaP | grep wget
       environment.systemPackages = with pkgs; [
-        # cmd line tools
+        # tools
         coreutils
         findutils
         htop
+        btop
         bat
         tldr
         neovim
@@ -42,36 +48,97 @@
         wget
         less
         watch
+        jq
+        yq-go
+        delta
+        imagemagick
+        mpv
+        ## raycast
+
+        # lang
+        lua
+        luarocks
+        go
+        rustup
+        nodejs
+        php
+        phpPackages.composer
+        julia-bin
+        openjdk
+        tectonic
+
+        # neovim plugins
+        lazygit
+        prettier
+        tex-fmt
+        tree-sitter
+
+        # nix
+        nh
+
         # ai
         claude-code
-        # antigravity from gemini
+        antigravity-cli
+      ];
+
+      fonts.packages = with pkgs; [
+        roboto-mono
+        nerd-fonts.meslo-lg
+        hack-font
       ];
 
       system.defaults = {
-        finder.AppleShowAllExtensions = true;
-        finder.FXPreferredViewStyle = "clmv";
-        finder.NewWindowTarget = "Recents";
-        finder.ShowPathbar = true;
-        finder._FXShowPosixPathInTitle = true;
+        finder = {
+          AppleShowAllFiles = true;
+          AppleShowAllExtensions = true;
+          FXPreferredViewStyle = "clmv";
+          NewWindowTarget = "Home";
+          ShowPathbar = true;
+          _FXShowPosixPathInTitle = true;
+          _FXSortFoldersFirst = true;
+        };
+
+        dock = {
+          autohide = true;
+          mru-spaces = false;
+          autohide-delay = 0.0;
+          autohide-time-modifier = 0.0;
+          expose-animation-duration = 0.1;
+          launchanim = false;
+          show-recents = false;
+          tilesize = 54;
+          mineffect = "scale";
+        };
+
+        NSGlobalDomain = {
+          # keyboard
+          InitialKeyRepeat = 15;
+          KeyRepeat = 2;
+          # mouse
+          "com.apple.mouse.tapBehavior" = 1;
+          # windows
+          NSAutomaticWindowAnimationsEnabled = false;
+          NSScrollAnimationEnabled = false;
+          NSWindowResizeTime = 0.001;
+        };
+
+        CustomUserPreferences."com.apple.desktopservices" = {
+          DSDontWriteNetworkStores = true;
+          DSDontWriteUSBStores = true;
+        };
+        CustomUserPreferences."com.apple.AdLib".allowApplePersonalizedAdvertising = false;
+
+        trackpad.Clicking = true;
+        WindowManager.EnableTiledWindowMargins = false;
         loginwindow.LoginwindowText = "jaroslav.szkandera@maptiler.com";
         screencapture.location = "~/Pictures/screenshots";
         screensaver.askForPasswordDelay = 0;
         menuExtraClock.Show24Hour = true;
         universalaccess.reduceMotion = true;
         universalaccess.reduceTransparency = true;
-
-        # keyboard
-        NSGlobalDomain.InitialKeyRepeat = 20;
-        NSGlobalDomain.KeyRepeat = 4;
-        # windows
-        NSGlobalDomain.NSAutomaticWindowAnimationsEnabled = false;
-        NSGlobalDomain.NSScrollAnimationEnabled = false;
-        NSGlobalDomain.NSWindowResizeTime = 0.001;
-        WindowManager.EnableTiledWindowMargins = false;
-        # mouse
-        trackpad.Clicking = true;
-        NSGlobalDomain."com.apple.mouse.tapBehavior" = 1;
       };
+
+      system.startup.chime = false;
 
       # Necessary for using flakes on this system.
       nix.settings.experimental-features = "nix-command flakes";
@@ -101,20 +168,11 @@
         reattach = true;
       };
 
-      system.defaults.dock = {
-        autohide = true;
-        mru-spaces = false;
-        autohide-delay = 0.0;
-        autohide-time-modifier = 0.0;
-        expose-animation-duration = 0.1;
-        launchanim = false;
-        show-recents = false;
-        tilesize = 54;
-        mineffect = "scale";
-      };
-
       # The platform the configuration will be used on.
       nixpkgs.hostPlatform = "aarch64-darwin";
+
+      # comma: run any package without installing it
+      programs.nix-index-database.comma.enable = true;
 
       programs.zsh = {
         enable = true;
@@ -125,7 +183,11 @@
     # Build darwin flake using:
     # $ darwin-rebuild build --flake .
     darwinConfigurations."Jarda-MacBook-Air" = nix-darwin.lib.darwinSystem {
-      modules = [configuration];
+      modules = [
+        configuration
+        ./homebrew.nix
+        nix-index-database.darwinModules.nix-index
+      ];
     };
   };
 }
