@@ -132,11 +132,14 @@ cmd rename-back :rename; cmd-end
 # ===============
 cmd fzf-select &{{
 	[ -d "$1" ] && cmd="cd" || cmd="select"
+	case "$(basename "$1")" in
+		.*) lf -remote "send $id set hidden" ;;
+	esac
 	lf -remote "send $id $cmd \"$1\""
 }}
 
 cmd fzf-find ${{
-    res="$(fd --max-depth 1 --strip-cwd-prefix | sort | fzf --height='100%')" || exit 0
+    res="$(fd --hidden --exclude .git --max-depth 1 --strip-cwd-prefix | sort | fzf --height='100%')" || exit 0
     lf -remote "send $id fzf-select \"$res\""
 }}
 
