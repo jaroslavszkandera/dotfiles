@@ -34,6 +34,8 @@ return {
 				"tsc",
 				"eslint",
 				"denols",
+				"ansiblels",
+				"jdtls",
 			},
 			automatic_enable = true,
 		})
@@ -47,6 +49,7 @@ return {
 				"alejandra",
 				"codelldb",
 				"biome",
+				"checkstyle",
 			},
 		})
 	end,

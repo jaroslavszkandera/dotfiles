@@ -19,11 +19,23 @@ return {
 					json = { "prettier" },
 					toml = { "taplo" },
 					nix = { "alejandra" },
+					java = { "prettier_java", lsp_format = "fallback" },
 				},
 
 				formatters = {
 					-- only use biome in projects that configure it, otherwise fall back to prettier
 					["biome-check"] = { require_cwd = true },
+					prettier_java = {
+						inherit = "prettier",
+						condition = function(_, ctx)
+							for dir in vim.fs.parents(ctx.filename) do
+								if vim.uv.fs_stat(dir .. "/node_modules/prettier-plugin-java") then
+									return true
+								end
+							end
+							return false
+						end,
+					},
 					["clang-format"] = {
 						command = "clang-format",
 					},

@@ -1,3 +1,23 @@
+-- ansible only attaches to "yaml.ansible"
+vim.filetype.add({
+	pattern = {
+		[".*%.ya?ml"] = {
+			function(path)
+				if
+					vim.fs.root(path, { "ansible.cfg", ".ansible-lint" })
+					or path:match("/playbooks/")
+					or path:match("/roles/[^/]+/")
+					or path:match("/group_vars/")
+					or path:match("/host_vars/")
+				then
+					return "yaml.ansible"
+				end
+			end,
+			{ priority = 10 },
+		},
+	},
+})
+
 return {
 	{
 		"neovim/nvim-lspconfig",
@@ -91,6 +111,8 @@ return {
 			})
 
 			vim.lsp.config("bashls", { capabilities = capabilities })
+			vim.lsp.config("ansiblels", { capabilities = capabilities })
+			vim.lsp.config("jdtls", { capabilities = capabilities })
 			vim.lsp.config("neocmake", { capabilities = capabilities })
 			vim.lsp.config("taplo", { capabilities = capabilities })
 			vim.lsp.config("ltex_plus", {
