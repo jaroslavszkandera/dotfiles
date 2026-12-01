@@ -121,6 +121,41 @@ return {
 					vim.opt_local.spell = true
 				end,
 			})
+			vim.lsp.config("tsc", { capabilities = capabilities })
+			vim.lsp.config("denols", {
+				capabilities = capabilities,
+				init_options = { lint = true },
+			})
+			vim.lsp.config("eslint", {
+				capabilities = capabilities,
+				-- Skips any buffer below a deno.lock; repos with a root deno.lock
+				root_dir = function(bufnr, on_dir)
+					if vim.fs.root(bufnr, { "deno.json", "deno.jsonc" }) then
+						return
+					end
+					local root = vim.fs.root(bufnr, {
+						{ "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock" },
+						{ ".git" },
+					})
+					local has_config = vim.fs.root(bufnr, {
+						"eslint.config.js",
+						"eslint.config.mjs",
+						"eslint.config.cjs",
+						"eslint.config.ts",
+						"eslint.config.mts",
+						"eslint.config.cts",
+						".eslintrc",
+						".eslintrc.js",
+						".eslintrc.cjs",
+						".eslintrc.json",
+						".eslintrc.yml",
+						".eslintrc.yaml",
+					})
+					if root and has_config then
+						on_dir(root)
+					end
+				end,
+			})
 
 			vim.lsp.enable("rust_analyzer")
 			vim.lsp.enable("ltex_plus")

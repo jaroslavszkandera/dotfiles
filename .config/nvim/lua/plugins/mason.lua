@@ -31,6 +31,9 @@ return {
 				"basedpyright",
 				"taplo",
 				"ltex_plus",
+				"tsc",
+				"eslint",
+				"denols",
 			},
 			automatic_enable = true,
 		})
@@ -43,6 +46,7 @@ return {
 				"taplo",
 				"alejandra",
 				"codelldb",
+				"biome",
 			},
 		})
 	end,

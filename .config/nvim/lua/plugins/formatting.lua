@@ -15,12 +15,15 @@ return {
 					html = { "prettier" },
 					css = { "prettier" },
 					javascript = { "prettier" },
+					typescript = { "biome-check", "prettier", stop_after_first = true },
 					json = { "prettier" },
 					toml = { "taplo" },
 					nix = { "alejandra" },
 				},
 
 				formatters = {
+					-- only use biome in projects that configure it, otherwise fall back to prettier
+					["biome-check"] = { require_cwd = true },
 					["clang-format"] = {
 						command = "clang-format",
 					},
