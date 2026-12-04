@@ -16,9 +16,11 @@
       "ghostty"
       "skim"
       "zen"
+      "google-chrome"
       "anki"
       "obsidian"
       "localsend"
+      "grammarly-desktop"
 
       # macos
       "contexts"

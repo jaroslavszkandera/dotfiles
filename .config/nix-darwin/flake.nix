@@ -7,6 +7,8 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
+    direnv-instant.url = "github:Mic92/direnv-instant";
+    direnv-instant.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs @ {
@@ -14,6 +16,7 @@
     nix-darwin,
     nixpkgs,
     nix-index-database,
+    direnv-instant,
   }: let
     configuration = {
       pkgs,
@@ -53,28 +56,50 @@
         delta
         imagemagick
         mpv
+        ffmpeg
+        lbzip2
+        ## lf previews
+        libarchive
+        exiftool
+        mediainfo
         ## raycast
 
         # lang
+        ## lua
         lua
         luarocks
+        ## go
         go
+        ## rust
         rustup
+        ## typescript
         nodejs
+        ## php
         php
         phpPackages.composer
+        ## julia
         julia-bin
-        openjdk
+        ## java
+        jdk25
+        (maven.override {jdk_headless = jdk25;})
+        ## tex/latex
         tectonic
+        ## ansible
+        ansible
 
         # neovim plugins
         lazygit
         prettier
         tex-fmt
         tree-sitter
+        ghostscript
+        mermaid-cli
+        ansible-lint
+        pmd
 
         # nix
         nh
+        direnv-instant.packages.${pkgs.stdenv.hostPlatform.system}.default
 
         # ai
         claude-code
@@ -86,6 +111,14 @@
         nerd-fonts.meslo-lg
         hack-font
       ];
+
+      programs.direnv = {
+        enable = true;
+        nix-direnv.enable = true;
+        # hooked via direnv-instant in ~/.config/zsh/.zshrc instead
+        enableZshIntegration = false;
+      };
+      environment.variables.DIRENV_CONFIG = "/etc/direnv";
 
       system.defaults = {
         finder = {
