@@ -4,9 +4,10 @@
 [core]
 	editor = nvim
 	excludesFile = ~/.config/git/ignore
-	pager = less -F -X -R
+	pager = delta
 [push]
 	default = simple
+	autoSetupRemote = true
 [alias]
 	l = log --oneline --graph --decorate
 	ll = log --oneline --graph --decorate --all
