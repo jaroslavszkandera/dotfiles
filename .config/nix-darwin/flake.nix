@@ -25,7 +25,7 @@
     }: {
       system.primaryUser = "jarda";
       environment.variables.NH_FLAKE = "/Users/${config.system.primaryUser}/.config/nix-darwin";
-      nixpkgs.config.allowUnfree = true; # Allow unfree packages
+      nixpkgs.config.allowUnfree = true;
 
       environment.systemPackages = with pkgs; [
         # tools
@@ -38,6 +38,7 @@
         neovim
         tmux
         starship
+        zsh-fast-syntax-highlighting
         lf
         fzf
         fd
@@ -115,8 +116,6 @@
       programs.direnv = {
         enable = true;
         nix-direnv.enable = true;
-        # hooked via direnv-instant in ~/.config/zsh/.zshrc instead
-        enableZshIntegration = false;
       };
       environment.variables.DIRENV_CONFIG = "/etc/direnv";
 
@@ -173,7 +172,7 @@
 
       system.startup.chime = false;
 
-      # Necessary for using flakes on this system.
+      # Necessary for using flakes on this system
       nix.settings.experimental-features = "nix-command flakes";
 
       # garbage collector
@@ -183,7 +182,7 @@
       };
       nix.optimise.automatic = true;
 
-      # Set Git commit hash for darwin-version.
+      # Set Git commit hash for darwin-version
       # TODO: for yadm?
       # system.configurationRevision = self.rev or self.dirtyRev or null;
 
@@ -201,7 +200,7 @@
         reattach = true;
       };
 
-      # The platform the configuration will be used on.
+      # The platform the configuration will be used on
       nixpkgs.hostPlatform = "aarch64-darwin";
 
       # comma: run any package without installing it
@@ -209,7 +208,6 @@
 
       programs.zsh = {
         enable = true;
-        enableFastSyntaxHighlighting = true;
       };
     };
   in {

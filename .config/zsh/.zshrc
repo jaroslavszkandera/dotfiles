@@ -42,17 +42,17 @@ HIST_STAMPS="yyyy-mm-dd"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(command-not-found git golang cp colorize colored-man-pages)
+plugins=(extract cp colored-man-pages fzf git colorize sudo)
 
 ZSH_CACHE_DIR="${XDG_CACHE_HOME}/zsh"
 [ ! -d "$ZSH_CACHE_DIR" ] && mkdir -p "$ZSH_CACHE_DIR"
-#source /usr/share/oh-my-zsh/oh-my-zsh.sh
 source "$HOME/.oh-my-zsh/oh-my-zsh.sh"
 
 
 # User configuration
 #source /usr/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
-source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+source /run/current-system/sw/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+
 
 [ -f "${XDG_CONFIG_HOME}/zsh/.aliases" ]   && source "${XDG_CONFIG_HOME}/zsh/.aliases"
 [ -f "${XDG_CONFIG_HOME}/zsh/.functions" ] && source "${XDG_CONFIG_HOME}/zsh/.functions"
@@ -70,10 +70,13 @@ unset correct_all
 setopt correct
 
 # Environment
-eval "$(gdircolors)"
+eval "$(dircolors)"
 
 # Prompt
 eval "$(starship init zsh)"
+
+# Nix
+eval "$(direnv-instant hook zsh)"
 
 # Ctrl-u doesn't delete whole line
 bindkey \^U backward-kill-line

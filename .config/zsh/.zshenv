@@ -13,8 +13,8 @@ export OPENER='mimeopen'
 export EDITOR='nvim'
 export VISUAL='nvim'
 export SUDO_EDITOR='nvim'
-export TERMINAL='alacritty'
-export BROWSER='firefox'
+export TERMINAL='ghostty'
+export BROWSER='zen'
 export READER='evince'
 export FILE='lfcd'
 
@@ -52,3 +52,4 @@ export LF_BAT_OPTS='-f'
 export FZF_DEFAULT_OPTS='--layout=reverse --height 40%'
 export LESS='-R --use-color --color=d+B$Dug'
 export WLR_NO_HARDWARE_CURSORS=1
+. "$HOME/.cargo/env"
