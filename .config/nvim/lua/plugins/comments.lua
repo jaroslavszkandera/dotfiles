@@ -5,21 +5,10 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		vim.bo.commentstring = "// %s"
 	end,
-	desc = "Use // comments for slint (fixes [Comment.nvim] nil)",
+	desc = "Use // comments for slint",
 })
 
 return {
-	{
-		"numToStr/Comment.nvim",
-		opts = {
-			pre_hook = function()
-				-- workaround for slint files
-				if vim.bo.filetype == "slint" then
-					return "//%s"
-				end
-			end,
-		},
-	},
 	{
 		"folke/todo-comments.nvim",
 		event = "VimEnter",

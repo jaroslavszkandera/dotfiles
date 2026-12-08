@@ -45,6 +45,7 @@ HIST_STAMPS="yyyy-mm-dd"
 plugins=(extract cp colored-man-pages fzf git colorize sudo)
 
 ZSH_CACHE_DIR="${XDG_CACHE_HOME}/zsh"
+ZSH_COMPDUMP="${ZSH_CACHE_DIR}/.zcompdump-${HOST}-${ZSH_VERSION}"
 [ ! -d "$ZSH_CACHE_DIR" ] && mkdir -p "$ZSH_CACHE_DIR"
 source "$HOME/.oh-my-zsh/oh-my-zsh.sh"
 
@@ -56,6 +57,7 @@ source /run/current-system/sw/share/zsh/plugins/fast-syntax-highlighting/fast-sy
 
 [ -f "${XDG_CONFIG_HOME}/zsh/.aliases" ]   && source "${XDG_CONFIG_HOME}/zsh/.aliases"
 [ -f "${XDG_CONFIG_HOME}/zsh/.functions" ] && source "${XDG_CONFIG_HOME}/zsh/.functions"
+[ -f "${XDG_CONFIG_HOME}/zsh/.secrets" ]  && source "${XDG_CONFIG_HOME}/zsh/.secrets"
 
 # History
 setopt histignoredups
